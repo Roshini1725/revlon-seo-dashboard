@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Revlon — SEO & SEA Performance Dashboard</title>
+  <style>
+    :root {
+      --crimson: #8B0000;
+      --crimson-light: #A61C00;
+      --gold: #C8962A;
+      --sage: #8FAF7A;
+      --sage-light: #B8CFA8;
+      --sage-bg: #F0F4EC;
+      --cream: #FAFAFA;
+      --dark: #1A1A1A;
+      --mid: #3D3D3D;
+      --muted: #7A7A7A;
+      --border: #D9E4D0;
+      --pass: #2D7A3A;
+      --warn: #C8962A;
+      --fail: #8B0000;
+      --card-bg: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--sage-bg);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--crimson);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    .nav-brand {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #fff;
+      letter-spacing: 0.15em;
+      padding: 1rem 0;
+    }
+    .nav-brand span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      gap: 0.25rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-family: Arial, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      padding: 0.4rem 0.75rem;
+      border-radius: 3px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { background: rgba(255,255,255,0.15); color: #fff; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--crimson) 0%, #5A0010 60%, #2A0008 100%);
+      color: #fff;
+      padding: 4rem 3rem 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: rgba(200,150,42,0.12);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: 30%;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+    .hero-label {
+      font-family: Arial, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero-sub {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.7);
+      font-style: italic;
+      margin-bottom: 2rem;
+    }
+    .hero-meta {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .hero-meta-item { font-family: Arial, sans-serif; font-size: 0.8rem; color: rgba(255,255,255,0.6); }
+    .hero-meta-item strong { display: block; color: #fff; font-size: 1rem; margin-bottom: 0.15rem; }
+
+    /* ── SECTION SHELL ── */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3.5rem 2rem;
+    }
+    .section-label {
+      font-family: Arial, sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .section-title {
+      font-size: 1.9rem;
+      color: var(--crimson);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.02em;
+    }
+    .section-intro {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      background: var(--crimson);
+      padding: 1.5rem 2rem;
+      text-align: center;
+    }
+    .section-divider span {
+      font-family: Arial, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+    .section-divider h2 {
+      font-size: 1.3rem;
+      color: #fff;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+    .card-title {
+      font-size: 0.8rem;
+      font-family: Arial, sans-serif;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 0.75rem;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.25rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+
+    /* ── EXEC SUMMARY KPI ── */
+    .exec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .exec-card {
+      background: var(--card-bg);
+      border-left: 4px solid var(--crimson);
+      padding: 1.25rem 1.5rem;
+      border-radius: 0 8px 8px 0;
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .exec-card h3 {
+      font-size: 0.8rem;
+      font-family: Arial, sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 0.5rem;
+    }
+    .exec-card p { font-size: 0.9rem; color: var(--mid); }
+    .exec-card.warn { border-left-color: var(--warn); }
+    .exec-card.warn h3 { color: var(--warn); }
+    .exec-card.pass { border-left-color: var(--pass); }
+    .exec-card.pass h3 { color: var(--pass); }
+
+    /* ── KPI STAT BOXES ── */
+    .stat-box {
+      background: var(--crimson);
+      color: #fff;
+      border-radius: 8px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .stat-box.light {
+      background: var(--card-bg);
+      color: var(--dark);
+      border: 1px solid var(--border);
+    }
+    .stat-value {
+      font-size: 2.4rem;
+      font-weight: bold;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .stat-label {
+      font-family: Arial, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+    .stat-box.light .stat-value { color: var(--crimson); }
+    .stat-box.light .stat-label { opacity: 1; color: var(--muted); }
+
+    /* ── BADGE ── */
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      font-family: Arial, sans-serif;
+      font-size: 0.72rem;
+      font-weight: bold;
+      letter-spacing: 0.05em;
+    }
+    .badge.pass { background: #E6F4EA; color: var(--pass); }
+    .badge.warn { background: #FFF3E0; color: #B06000; }
+    .badge.fail { background: #FDECEA; color: var(--fail); }
+
+    /* ── TABLE ── */
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th {
+      background: var(--crimson);
+      color: #fff;
+      padding: 0.65rem 1rem;
+      font-family: Arial, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: left;
+    }
+    td { padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); color: var(--mid); }
+    tr:nth-child(even) td { background: var(--sage-bg); }
+    tr:last-child td { border-bottom: none; }
+
+    /* ── CWV BARS ── */
+    .cwv-bar-wrap { margin-bottom: 1.25rem; }
+    .cwv-bar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.3rem;
+    }
+    .cwv-bar-name {
+      font-family: Arial, sans-serif;
+      font-size: 0.78rem;
+      font-weight: bold;
+      color: var(--mid);
+    }
+    .cwv-bar-val { font-size: 0.82rem; font-weight: bold; }
+    .cwv-bar-bg {
+      background: var(--border);
+      border-radius: 4px;
+      height: 8px;
+      overflow: hidden;
+    }
+    .cwv-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 1s ease;
+    }
+    .cwv-bar-fill.pass { background: var(--pass); }
+    .cwv-bar-fill.fail { background: var(--fail); }
+
+    /* ── SOCIAL BARS ── */
+    .social-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .social-bar-label {
+      font-family: Arial, sans-serif;
+      font-size: 0.8rem;
+      color: var(--mid);
+      width: 90px;
+      flex-shrink: 0;
+    }
+    .social-bar-bg {
+      flex: 1;
+      background: var(--border);
+      border-radius: 4px;
+      height: 10px;
+      overflow: hidden;
+    }
+    .social-bar-fill {
+      height: 100%;
+      background: var(--crimson);
+      border-radius: 4px;
+    }
+    .social-bar-num {
+      font-family: Arial, sans-serif;
+      font-size: 0.78rem;
+      color: var(--muted);
+      width: 55px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    /* ── KEYWORD TAGS ── */
+    .kw-cloud { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    .kw-tag {
+      background: var(--sage-bg);
+      border: 1px solid var(--sage-light);
+      color: var(--mid);
+      font-family: Arial, sans-serif;
+      font-size: 0.78rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 20px;
+    }
+    .kw-tag.primary {
+      background: var(--crimson);
+      color: #fff;
+      border-color: var(--crimson);
+    }
+    .kw-tag.gap {
+      background: #FFF3E0;
+      border-color: #FFD08A;
+      color: #7A4000;
+    }
+
+    /* ── SWOT ── */
+    .swot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .swot-cell { padding: 1.75rem; }
+    .swot-cell h3 {
+      font-size: 1rem;
+      font-family: Arial, sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .swot-cell ul { list-style: none; }
+    .swot-cell ul li {
+      font-size: 0.88rem;
+      padding: 0.25rem 0;
+      padding-left: 1.1rem;
+      position: relative;
+      color: var(--mid);
+    }
+    .swot-cell ul li::before { content: '▸'; position: absolute; left: 0; font-size: 0.7rem; top: 0.3rem; }
+    .swot-s { background: #E8F5E9; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .swot-s h3 { color: #2D7A3A; }
+    .swot-s li::before { color: #2D7A3A; }
+    .swot-w { background: #FFF3E0; border-bottom: 1px solid var(--border); }
+    .swot-w h3 { color: #B06000; }
+    .swot-w li::before { color: #B06000; }
+    .swot-o { background: #E3F2FD; border-right: 1px solid var(--border); }
+    .swot-o h3 { color: #1565C0; }
+    .swot-o li::before { color: #1565C0; }
+    .swot-t { background: #FDECEA; }
+    .swot-t h3 { color: var(--fail); }
+    .swot-t li::before { color: var(--fail); }
+
+    /* ── ACTION PLAN ── */
+    .action-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .action-col { border-radius: 8px; overflow: hidden; }
+    .action-header {
+      padding: 1rem 1.25rem;
+      font-family: Arial, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .action-header.quick { background: var(--pass); }
+    .action-header.medium { background: var(--warn); }
+    .action-header.strategic { background: var(--crimson); }
+    .action-header p { font-size: 0.7rem; opacity: 0.7; margin-top: 0.15rem; letter-spacing: 0.05em; }
+    .action-items { background: var(--card-bg); border: 1px solid var(--border); border-top: none; border-radius: 0 0 8px 8px; }
+    .action-item {
+      padding: 0.9rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--mid);
+    }
+    .action-item:last-child { border-bottom: none; }
+    .action-item strong { display: block; color: var(--dark); font-family: Arial, sans-serif; font-size: 0.82rem; margin-bottom: 0.2rem; }
+    .impact-row { display: flex; gap: 0.5rem; margin-top: 0.35rem; }
+
+    /* ── KPI TABLE ── */
+    .kpi-table th { background: var(--dark); }
+
+    /* ── PERSONA ── */
+    .persona-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .persona-header {
+      background: var(--crimson);
+      color: #fff;
+      padding: 1.25rem 1.5rem;
+    }
+    .persona-header h3 { font-size: 1.1rem; margin-bottom: 0.2rem; }
+    .persona-header p { font-size: 0.82rem; opacity: 0.75; font-style: italic; }
+    .persona-body { padding: 1.25rem 1.5rem; }
+    .persona-section { margin-bottom: 1rem; }
+    .persona-section h4 {
+      font-family: Arial, sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 0.4rem;
+    }
+    .persona-section p, .persona-section li { font-size: 0.86rem; color: var(--mid); }
+    .persona-section ul { list-style: none; }
+    .persona-section ul li::before { content: '→ '; color: var(--gold); }
+
+    /* ── COMPETITOR ── */
+    .comp-table th:first-child { width: 200px; }
+    .dot-strong { color: var(--pass); font-weight: bold; }
+    .dot-mod { color: var(--warn); }
+    .dot-weak { color: var(--fail); }
+
+    /* ── SEA/SEO MATRIX ── */
+    .matrix-table td:nth-child(2) { font-style: italic; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.5);
+      padding: 2rem;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+    }
+    footer strong { color: rgba(255,255,255,0.8); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .exec-grid { grid-template-columns: 1fr; }
+      .action-grid { grid-template-columns: 1fr; }
+      .swot-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2rem; }
+      nav { flex-direction: column; padding: 1rem; gap: 0.75rem; }
+      .nav-links { flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">REVLON <span>·</span> SEO/SEA</div>
+  <ul class="nav-links">
+    <li><a href="#executive">Executive Summary</a></li>
+    <li><a href="#brand">Brand Overview</a></li>
+    <li><a href="#keywords">Keywords</a></li>
+    <li><a href="#technical">Technical SEO</a></li>
+    <li><a href="#onpage">On-Page</a></li>
+    <li><a href="#backlinks">Backlinks</a></li>
+    <li><a href="#sea">SEA</a></li>
+    <li><a href="#social">Social</a></li>
+    <li><a href="#competitors">Competitors</a></li>
+    <li><a href="#action">Action Plan</a></li>
+    <li><a href="#kpis">KPIs</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">DIGITAL MARKETING ANALYTICS AUDIT — 2026</div>
+  <h1>REVLON <span>·</span> SEO <span>&</span> SEA</h1>
+  <p class="hero-sub">Full Technical, Content & Paid Search Audit — revlon.com</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><strong>5 Page Types</strong>Audited</div>
+    <div class="hero-meta-item"><strong>Tools</strong>PageSpeed · Ahrefs · SEMrush · Rich Results Test</div>
+    <div class="hero-meta-item"><strong>Scope</strong>SEO · SEA · CWV · Schema · Content · Social</div>
+    <div class="hero-meta-item"><strong>Period</strong>May–June 2026</div>
+  </div>
+</div>
+
+<!-- EXECUTIVE SUMMARY -->
+<div id="executive">
+  <div class="section">
+    <div class="section-label">Overview</div>
+    <h2 class="section-title">Executive Summary</h2>
+    <p class="section-intro">We audited 5 page types on revlon.com using public tools. Here's what stood out.</p>
+
+    <div class="exec-grid">
+      <div class="exec-card pass">
+        <h3>✔ The technical basics are in good shape</h3>
+        <p>HTTPS is active on all pages, sitemap.xml and robots.txt are both there, and the URL structure is clean and logical — a good starting point.</p>
+      </div>
+      <div class="exec-card warn">
+        <h3>⚠ CLS is failing across the board</h3>
+        <p>LCP and INP are mostly fine, but every single page fails on Cumulative Layout Shift (CLS > 0.1). This matters because it's a confirmed Google ranking factor.</p>
+      </div>
+      <div class="exec-card">
+        <h3>✖ No meta descriptions anywhere</h3>
+        <p>Not one page has a meta description. Google is pulling random snippets instead, which means lower click-through rates from search results.</p>
+      </div>
+      <div class="exec-card warn">
+        <h3>⚠ Product schema is missing</h3>
+        <p>The homepage has Organisation schema which is a good start, but product pages have nothing — no star ratings, no price, no availability showing up in Google.</p>
+      </div>
+      <div class="exec-card">
+        <h3>✖ Content is the biggest gap</h3>
+        <p>Compared to L'Oréal, Maybelline, and NYX, Revlon barely has editorial content. No tutorials hub, no trend articles, no hair or skincare education pages.</p>
+      </div>
+      <div class="exec-card pass">
+        <h3>✔ Domain authority is solid</h3>
+        <p>DR 72 with 130K backlinks and 91% dofollow — the link profile is genuinely strong. The problem is that authority isn't being directed to the right pages.</p>
+      </div>
+    </div>
+
+    <div class="grid-4">
+      <div class="stat-box"><div class="stat-value">72</div><div class="stat-label">Domain Rating (DR)</div></div>
+      <div class="stat-box light"><div class="stat-value">130K</div><div class="stat-label">Total Backlinks</div></div>
+      <div class="stat-box"><div class="stat-value">91%</div><div class="stat-label">Dofollow Backlinks</div></div>
+      <div class="stat-box light"><div class="stat-value">7.9K</div><div class="stat-label">Linking Domains</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- DIVIDER -->
+<div class="section-divider">
+  <span>Section 01</span>
+  <h2>Brand & Website Overview</h2>
+</div>
+
+<!-- BRAND OVERVIEW -->
+<div id="brand">
+  <div class="section">
+    <div class="section-label">Section 01</div>
+    <h2 class="section-title">Brand & Website Overview</h2>
+    <p class="section-intro">Before diving into data, we mapped out what Revlon actually sells and who they're selling it to — this shapes everything from keyword choices to content gaps.</p>
+
+    <div class="grid-2" style="margin-bottom:2rem;">
+      <div class="card">
+        <div class="card-title">About Revlon</div>
+        <p style="font-size:0.9rem;color:var(--mid);margin-bottom:1rem;">Revlon has been around since 1932 — it's one of those brands almost everyone has used at some point. Their US site covers makeup, hair color, fragrance, and nail, and it's doing double duty as both a direct e-commerce store and a discovery layer for drugstore retail.</p>
+        <p style="font-size:0.9rem;color:var(--mid);">Their core audience is women 18–45, but they also have pull with professional buyers and Gen Z who find them through social.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Product Ecosystem</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-top:0.5rem;">
+          <div style="background:var(--crimson);color:#fff;border-radius:6px;padding:0.75rem;text-align:center;">
+            <div style="font-size:0.7rem;font-family:Arial;letter-spacing:0.1em;opacity:0.7;text-transform:uppercase;">Lips</div>
+            <div style="font-size:0.85rem;margin-top:0.25rem;">Super Lustrous · ColorStay</div>
+          </div>
+          <div style="background:var(--sage);color:#fff;border-radius:6px;padding:0.75rem;text-align:center;">
+            <div style="font-size:0.7rem;font-family:Arial;letter-spacing:0.1em;opacity:0.7;text-transform:uppercase;">Face</div>
+            <div style="font-size:0.85rem;margin-top:0.25rem;">PhotoReady · ColorStay</div>
+          </div>
+          <div style="background:var(--gold);color:#fff;border-radius:6px;padding:0.75rem;text-align:center;">
+            <div style="font-size:0.7rem;font-family:Arial;letter-spacing:0.1em;opacity:0.7;text-transform:uppercase;">Hair</div>
+            <div style="font-size:0.85rem;margin-top:0.25rem;">ColorSilk · Root Erase</div>
+          </div>
+          <div style="background:var(--mid);color:#fff;border-radius:6px;padding:0.75rem;text-align:center;">
+            <div style="font-size:0.7rem;font-family:Arial;letter-spacing:0.1em;opacity:0.7;text-transform:uppercase;">Eyes & Nails</div>
+            <div style="font-size:0.85rem;margin-top:0.25rem;">Lash Serum · Gel Envy</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PERSONAS -->
+    <h3 style="font-size:1.1rem;color:var(--crimson);margin-bottom:1rem;font-family:Arial;letter-spacing:0.05em;text-transform:uppercase;">Buyer Personas</h3>
+    <div class="grid-2">
+      <div class="persona-card">
+        <div class="persona-header">
+          <h3>Emily Carter</h3>
+          <p>28 — Marketing Manager, New York City · $75K income · Single</p>
+        </div>
+        <div class="persona-body">
+          <div class="persona-section">
+            <h4>Search Intent</h4>
+            <ul><li>Best affordable lipstick long-wear</li><li>Revlon ColorStay foundation shade match</li><li>Makeup looks for dark skin tones</li></ul>
+          </div>
+          <div class="persona-section">
+            <h4>Behaviour</h4>
+            <p>Monthly shopping + impulse buys. Browses Instagram and TikTok. Triggered by discounts and influencer recommendations.</p>
+          </div>
+          <div class="persona-section">
+            <h4>Pain Points</h4>
+            <p>Inconsistent shade range, high prices as barrier, wants authentic brand experience.</p>
+          </div>
+        </div>
+      </div>
+      <div class="persona-card">
+        <div class="persona-header" style="background:var(--mid);">
+          <h3>Diane Marshall</h3>
+          <p>42 — Nurse Practitioner, Chicago · $62K income · Married</p>
+        </div>
+        <div class="persona-body">
+          <div class="persona-section">
+            <h4>Search Intent</h4>
+            <ul><li>Best at-home hair color for grey coverage</li><li>Revlon ColorSilk vs box dye review</li><li>Long-lasting face makeup for mature skin</li></ul>
+          </div>
+          <div class="persona-section">
+            <h4>Behaviour</h4>
+            <p>Monthly drugstore runs. Values reliability and value-for-money. Reads reviews before buying. Discovers through search, not social.</p>
+          </div>
+          <div class="persona-section">
+            <h4>Pain Points</h4>
+            <p>Needs consistent product availability, reliable color matching, and simple how-to guidance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIVIDER -->
+<div class="section-divider">
+  <span>Section 02</span>
+  <h2>Keyword Strategy & Semantic SEO</h2>
+</div>
+
+<!-- KEYWORDS -->
+<div id="keywords">
+  <div class="section">
+    <div class="section-label">Section 02</div>
+    <h2 class="section-title">Keyword Strategy & Semantic SEO</h2>
+    <p class="section-intro">Revlon ranks well for its own brand name — but that's about it. The non-branded opportunity is largely untapped.</p>
+
+    <div class="grid-2" style="margin-bottom:2rem;">
+      <div class="card">
+        <div class="card-title">What we found — Thin Content</div>
+        <ul style="list-style:none;font-size:0.88rem;color:var(--mid);">
+          <li style="padding:0.35rem 0;border-bottom:1px solid var(--border);">▸ Category pages are mostly product images with barely any text — Google has nothing to rank</li>
+          <li style="padding:0.35rem 0;border-bottom:1px solid var(--border);">▸ Branded searches (revlon lipstick, colorstay) rank fine — everything else, not so much</li>
+          <li style="padding:0.35rem 0;border-bottom:1px solid var(--border);">▸ How-to queries like "how to apply liquid lipstick" go to competitors because Revlon has no content for them</li>
+          <li style="padding:0.35rem 0;">▸ No seasonal content — nothing around spring trends, holiday gifting, etc.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">What we'd recommend</div>
+        <ul style="list-style:none;font-size:0.88rem;color:var(--mid);">
+          <li style="padding:0.35rem 0;border-bottom:1px solid var(--border);">▸ Add real descriptive copy (400+ words) to key category pages — not just SEO filler, actually useful</li>
+          <li style="padding:0.35rem 0;border-bottom:1px solid var(--border);">▸ Build a "Revlon Beauty Edit" content hub — tutorials, hair guides, product comparisons</li>
+          <li style="padding:0.35rem 0;border-bottom:1px solid var(--border);">▸ Each page should have one clear purpose: brand, category browse, product research, or purchase</li>
+          <li style="padding:0.35rem 0;">▸ Add FAQs to product pages — they pick up long-tail traffic and reduce bounce</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:2rem;">
+      <div class="card">
+        <div class="card-title">🎯 Primary Keywords (Branded)</div>
+        <div class="kw-cloud">
+          <span class="kw-tag primary">revlon lipstick</span>
+          <span class="kw-tag primary">revlon hair color</span>
+          <span class="kw-tag primary">colorstay foundation</span>
+          <span class="kw-tag primary">super lustrous</span>
+          <span class="kw-tag primary">revlon colorsilk</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">🔍 Non-Branded Opportunities</div>
+        <div class="kw-cloud">
+          <span class="kw-tag">best affordable lipstick</span>
+          <span class="kw-tag">long lasting lip color</span>
+          <span class="kw-tag">at-home hair dye</span>
+          <span class="kw-tag">drugstore foundation</span>
+          <span class="kw-tag">grey coverage hair color</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">🚨 Keyword Gaps</div>
+        <div class="kw-cloud">
+          <span class="kw-tag gap">how to apply liquid lipstick</span>
+          <span class="kw-tag gap">best hair color for grey coverage</span>
+          <span class="kw-tag gap">makeup for sensitive skin</span>
+          <span class="kw-tag gap">lip liner tutorial</span>
+          <span class="kw-tag gap">cruelty free drugstore makeup</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Keyword Architecture — Intent Mapping</div>
+      <table>
+        <thead><tr><th>Page Type</th><th>Primary Intent</th><th>Target Keyword Example</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Homepage</td><td>Brand authority</td><td>revlon makeup, revlon beauty</td><td><span class="badge pass">Ranking</span></td></tr>
+          <tr><td>Lips Category</td><td>Transactional</td><td>best revlon lipstick shades</td><td><span class="badge warn">Weak</span></td></tr>
+          <tr><td>Hair Category</td><td>Transactional</td><td>revlon hair color at home</td><td><span class="badge warn">Weak</span></td></tr>
+          <tr><td>Product Pages</td><td>Commercial</td><td>colorstay foundation review</td><td><span class="badge warn">Moderate</span></td></tr>
+          <tr><td>Blog / How-To</td><td>Informational</td><td>how to match lipstick to skin tone</td><td><span class="badge fail">Missing</span></td></tr>
+          <tr><td>Ingredient / About</td><td>Informational</td><td>long-wear lipstick formula</td><td><span class="badge fail">Missing</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- DIVIDER -->
+<div class="section-divider">
+  <span>Section 03</span>
+  <h2>Technical SEO Audit</h2>
+</div>
+
+<!-- TECHNICAL -->
+<div id="technical">
+  <div class="section">
+    <div class="section-label">Section 03</div>
+    <h2 class="section-title">Technical SEO Audit</h2>
+    <p class="section-intro">We ran 5 page types through PageSpeed Insights, Rich Results Test, and a manual SSL check. The site isn't broken — but CLS is a problem everywhere.</p>
+
+    <div class="grid-2" style="margin-bottom:2rem;">
+      <div class="card" style="border-left:4px solid var(--pass);">
+        <div class="card-title" style="color:var(--pass);">✔ What's working</div>
+        <ul style="list-style:none;font-size:0.88rem;color:var(--mid);">
+          <li style="padding:0.3rem 0;border-bottom:1px solid var(--border);">✓ HTTPS on all pages — Let's Encrypt cert, valid until Aug 2026</li>
+          <li style="padding:0.3rem 0;border-bottom:1px solid var(--border);">✓ URL structure is clean: /collections/hair, /collections/lips/lipstick — intuitive and crawlable</li>
+          <li style="padding:0.3rem 0;border-bottom:1px solid var(--border);">✓ Organisation schema on the homepage (a good start)</li>
+          <li style="padding:0.3rem 0;">✓ Sitemap.xml and robots.txt both present and accessible</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:4px solid var(--fail);">
+        <div class="card-title" style="color:var(--fail);">✖ What needs fixing</div>
+        <ul style="list-style:none;font-size:0.88rem;color:var(--mid);">
+          <li style="padding:0.3rem 0;border-bottom:1px solid var(--border);">✗ No meta descriptions written on any page — this is a straightforward copywriting task, not a dev one</li>
+          <li style="padding:0.3rem 0;border-bottom:1px solid var(--border);">✗ Brand name missing from most category page titles</li>
+          <li style="padding:0.3rem 0;border-bottom:1px solid var(--border);">✗ Lots of product images with null or empty alt text</li>
+          <li style="padding:0.3rem 0;">✗ CLS failing on every page — the layout is jumping around as images and fonts load</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- CWV -->
+    <h3 style="font-size:1rem;font-family:Arial;letter-spacing:0.08em;text-transform:uppercase;color:var(--crimson);margin-bottom:1.25rem;">Core Web Vitals — By Page Type</h3>
+    <div class="grid-3" style="margin-bottom:2rem;">
+      <div class="card">
+        <div class="card-title">Homepage</div>
+        <div class="cwv-bar-wrap">
+          <div class="cwv-bar-header"><span class="cwv-bar-name">LCP (target &lt;2.5s)</span><span class="cwv-bar-val" style="color:var(--pass)">2.4s ✓</span></div>
+          <div class="cwv-bar-bg"><div class="cwv-bar-fill pass" style="width:52%"></div></div>
+        </div>
+        <div class="cwv-bar-wrap">
+          <div class="cwv-bar-header"><span class="cwv-bar-name">INP (target &lt;200ms)</span><span class="cwv-bar-val" style="color:var(--pass)">81ms ✓</span></div>
+          <div class="cwv-bar-bg"><div class="cwv-bar-fill pass" style="width:40%"></div></div>
+        </div>
+        <div class="cwv-bar-wrap">
+          <div class="cwv-bar-header"><span class="cwv-bar-name">CLS (target &lt;0.1)</span><span class="cwv-bar-val" style="color:var(--fail)">0.17 ✗</span></div>
+          <div class="cwv-bar-bg"><div class="cwv-bar-fill fail" style="width:85%"></div></div>
+        </div>
+        <span class="badge fail" style="margin-top:0.5rem;display:inline-block;">FAILED</span>
+      </div>
+      <div class="card">
+        <div class="card-title">Hair Category</div>
+        <div class="cwv-bar-wrap">
+          <div class="cwv-bar-header"><span class="cwv-bar-name">LCP</span><span class="cwv-bar-val" style="color:var(--pass)">1.5s ✓</span></div>
+          <div class="cwv-bar-bg"><div class="cwv-bar-fill pass" style="width:35%"></div></div>
+        </div>
+        <div class="cwv-bar-wrap">
+          <div class="cwv-bar-header"><span class="cwv-bar-name">INP</span><span class="cwv-bar-val" style="color:var(--pass)">84ms ✓</span></div>
+          <div class="cwv-bar-bg"><div class="cwv-bar-fill pass" style="width:42%"></div></div>
+        </div>
+        <div class="cwv-bar-wrap">
+          <div class="cwv-bar-header"><span class="cwv-bar-name">CLS</span><span class="cwv-bar-val" style="color:var(--fail)">0.11 ✗</span></div>
+          <div class="cwv-bar-bg"><div class="cwv-bar-fill fail" style="width:55%"></div></div>
+        </div>
+        <span class="badge fail" style="margin-top:0.5rem;display:inline-block;">FAILED</span>
+      </div>
+      <div class="card">
+        <div class="card-title">Lipstick Product</div>
+        <div class="cwv-bar-wrap">
+          <div class="cwv-bar-header"><span class="cwv-bar-name">LCP</span><span class="cwv-bar-val" style="color:var(--pass)">1.6s ✓</span></div>
+          <div class="cwv-bar-bg"><div class="cwv-bar-fill pass" style="width:38%"></div></div>
+        </div>
+        <div class="cwv-bar-wrap">
+          <div class="cwv-bar-header"><span class="cwv-bar-name">INP</span><span class="cwv-bar-val" style="color:var(--pass)">121ms ✓</span></div>
+          <div class="cwv-bar-bg"><div class="cwv-bar-fill pass" style="width:60%"></div></div>
+        </div>
+        <div class="cwv-bar-wrap">
+          <div class="cwv-bar-header"><span class="cwv-bar-name">CLS</span><span class="cwv-bar-val" style="color:var(--fail)">0.11 ✗</span></div>
+          <div class="cwv-bar-bg"><div class="cwv-bar-fill fail" style="width:55%"></div></div>
+        </div>
+        <span class="badge fail" style="margin-top:0.5rem;display:inline-block;">FAILED</span>
+      </div>
+    </div>
+
+    <!-- Schema -->
+    <div class="card">
+      <div class="card-title">Schema Markup Status</div>
+      <table>
+        <thead><tr><th>Page Type</th><th>Schema Present</th><th>Missing</th><th>Impact</th></tr></thead>
+        <tbody>
+          <tr><td>Homepage</td><td>Organisation</td><td>—</td><td><span class="badge pass">Good Start</span></td></tr>
+          <tr><td>Category Pages</td><td>None</td><td>BreadcrumbList, ItemList</td><td><span class="badge fail">No Rich Results</span></td></tr>
+          <tr><td>Product Pages</td><td>None</td><td>Product, AggregateRating, Price</td><td><span class="badge fail">No Star Ratings</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- DIVIDER -->
+<div class="section-divider">
+  <span>Section 04</span>
+  <h2>On-Page SEO</h2>
+</div>
+
+<!-- ON-PAGE -->
+<div id="onpage">
+  <div class="section">
+    <div class="section-label">Section 04</div>
+    <h2 class="section-title">On-Page SEO</h2>
+    <p class="section-intro">Title tags, meta descriptions, alt text, and broken links — most of these are quick fixes that just haven't been done yet.</p>
+
+    <div class="card" style="margin-bottom:1.25rem;">
+      <div class="card-title">Title Tag & Meta Description Audit</div>
+      <table>
+        <thead><tr><th>Page</th><th>Title Tag</th><th>Meta Description</th><th>Brand Name in Title</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td>Homepage</td><td><span class="badge warn">Generic — "Revlon US"</span></td><td><span class="badge fail">Missing</span></td><td><span class="badge pass">Yes</span></td><td>Rewrite with target keyword + brand</td></tr>
+          <tr><td>Hair Category</td><td><span class="badge fail">Missing H1</span></td><td><span class="badge fail">Missing</span></td><td><span class="badge fail">No</span></td><td>Write full title + meta from scratch</td></tr>
+          <tr><td>Lips Sub-category</td><td><span class="badge warn">Partial</span></td><td><span class="badge fail">Missing</span></td><td><span class="badge fail">No</span></td><td>Add brand name, improve keyword specificity</td></tr>
+          <tr><td>Lipstick Product</td><td><span class="badge pass">Strong</span></td><td><span class="badge fail">Missing</span></td><td><span class="badge pass">Yes</span></td><td>Add meta description only</td></tr>
+          <tr><td>Face Category</td><td><span class="badge warn">Partial</span></td><td><span class="badge fail">Missing</span></td><td><span class="badge fail">No</span></td><td>Full rewrite required</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Image Alt Text — Issues</div>
+        <p style="font-size:0.88rem;color:var(--mid);margin-bottom:0.75rem;">Many images display <code style="background:var(--sage-bg);padding:0.1rem 0.3rem;border-radius:3px;font-size:0.8rem;">"null"</code> or empty alt attributes — Google cannot understand image content.</p>
+        <div style="background:var(--sage-bg);border-radius:6px;padding:1rem;margin-top:0.5rem;">
+          <p style="font-family:Arial;font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--crimson);margin-bottom:0.5rem;">Recommended Alt Text Examples</p>
+          <p style="font-family:monospace;font-size:0.78rem;color:var(--mid);margin-bottom:0.4rem;">alt="Revlon Super Lustrous Lipstick in Red Velvet shade"</p>
+          <p style="font-family:monospace;font-size:0.78rem;color:var(--mid);">alt="Revlon ColorStay Longwear Lipstick Berry Smoothie swatch"</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Broken Links & Redirects</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:0.75rem;">
+          <div style="background:var(--sage-bg);border-radius:6px;padding:0.75rem;text-align:center;">
+            <div style="font-size:1.6rem;font-weight:bold;color:var(--fail);">1</div>
+            <div style="font-size:0.72rem;font-family:Arial;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;">Broken outbound links (404)</div>
+          </div>
+          <div style="background:var(--sage-bg);border-radius:6px;padding:0.75rem;text-align:center;">
+            <div style="font-size:1.6rem;font-weight:bold;color:var(--fail);">137</div>
+            <div style="font-size:0.72rem;font-family:Arial;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;">Broken inbound links</div>
+          </div>
+        </div>
+        <p style="font-size:0.85rem;color:var(--mid);">Redirect chains (A→B→C) detected — waste crawl budget and dilute link equity. Fix with direct 301 redirects.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIVIDER -->
+<div class="section-divider">
+  <span>Section 05</span>
+  <h2>Backlink Authority & Domain Strength</h2>
+</div>
+
+<!-- BACKLINKS -->
+<div id="backlinks">
+  <div class="section">
+    <div class="section-label">Section 05</div>
+    <h2 class="section-title">Backlink Authority & Domain Strength</h2>
+    <p class="section-intro">Revlon's link profile is actually quite strong — DR 72, 130K backlinks, mostly dofollow. The issue is where that authority is landing, not whether it exists.</p>
+
+    <div class="grid-4" style="margin-bottom:2rem;">
+      <div class="stat-box"><div class="stat-value">72</div><div class="stat-label">Domain Rating (DR)</div></div>
+      <div class="stat-box light"><div class="stat-value">130K</div><div class="stat-label">Total Backlinks</div></div>
+      <div class="stat-box"><div class="stat-value">91%</div><div class="stat-label">Dofollow</div></div>
+      <div class="stat-box light"><div class="stat-value">7.9K</div><div class="stat-label">Linking Domains</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">What These Metrics Mean</div>
+      <table>
+        <thead><tr><th>Metric</th><th>Value</th><th>What It Means</th></tr></thead>
+        <tbody>
+          <tr><td>Domain Rating (DR)</td><td>72 / 100</td><td>Strong domain authority — well-established site</td></tr>
+          <tr><td>Backlinks (total)</td><td>130K</td><td>Very high number of inbound links</td></tr>
+          <tr><td>Dofollow backlinks</td><td>91%</td><td>Excellent — majority pass SEO value to Revlon</td></tr>
+          <tr><td>Linking websites</td><td>7.9K</td><td>7,900 unique domains link to Revlon</td></tr>
+          <tr><td>Dofollow linking sites</td><td>83%</td><td>Most referring domains pass link equity</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- DIVIDER -->
+<div class="section-divider">
+  <span>Section 06</span>
+  <h2>SEA / Paid Search Analysis</h2>
+</div>
+
+<!-- SEA -->
+<div id="sea">
+  <div class="section">
+    <div class="section-label">Section 06</div>
+    <h2 class="section-title">SEA / Paid Search</h2>
+    <p class="section-intro">We set up a test campaign in Google Ads targeting hair product keywords to see where the gaps are. Ad strength came out as "Good" — there's a clear path to "Excellent."</p>
+
+    <div class="grid-2" style="margin-bottom:2rem;">
+      <div class="card">
+        <div class="card-title">Current Setup</div>
+        <ul style="list-style:none;font-size:0.88rem;color:var(--mid);">
+          <li style="padding:0.35rem 0;border-bottom:1px solid var(--border);">▸ Search campaign targeting "revlon hair products"</li>
+          <li style="padding:0.35rem 0;border-bottom:1px solid var(--border);">▸ Ad strength: <strong>Good</strong> — room to push it to Excellent with more headline variety</li>
+          <li style="padding:0.35rem 0;">▸ No sitelinks, callouts, or structured snippets added yet — leaving SERP real estate on the table</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">What would actually move the needle</div>
+        <ul style="list-style:none;font-size:0.88rem;color:var(--mid);">
+          <li style="padding:0.35rem 0;border-bottom:1px solid var(--border);">▸ Write more distinct headlines — right now they're too similar to each other</li>
+          <li style="padding:0.35rem 0;border-bottom:1px solid var(--border);">▸ Descriptions should lead with the benefit, not just the product name</li>
+          <li style="padding:0.35rem 0;border-bottom:1px solid var(--border);">▸ Add sitelinks (e.g. "Shop Lipstick", "Hair Color", "New Arrivals") — these increase CTR noticeably</li>
+          <li style="padding:0.35rem 0;">▸ Match ad copy to what users actually search, not just the brand's internal product names</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SEA/SEO Matrix -->
+    <div class="card">
+      <div class="card-title">SEA / SEO Integration Matrix</div>
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem;font-style:italic;">Coordinating organic and paid search prevents cannibalisation and maximises SERP real estate for high-value beauty queries.</p>
+      <table class="matrix-table">
+        <thead><tr><th>Keyword</th><th>SEO Status</th><th>SEA Recommendation</th></tr></thead>
+        <tbody>
+          <tr><td>revlon lipstick</td><td>Ranking #1–3 organically</td><td>Still bid — defend brand, control messaging</td></tr>
+          <tr><td>revlon colorstay</td><td>Top 3 organically</td><td>Bid — protect against competitor intercept</td></tr>
+          <tr><td>best drugstore lipstick</td><td>Page 2–3 organically</td><td>Bid strongly — organic not competitive yet</td></tr>
+          <tr><td>at-home hair color</td><td>Not ranking</td><td>Bid + invest in content for organic long-term</td></tr>
+          <tr><td>long-lasting foundation</td><td>Page 3 organically</td><td>Bid short-term while content matures</td></tr>
+          <tr><td>how to cover grey hair</td><td>Not ranking</td><td>Content first → earn organic → reduce bid</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8rem;color:var(--muted);margin-top:0.75rem;font-style:italic;">Integration principle: Use paid search to fill organic gaps while content matures. When organic reaches Top 3, reduce bid and redirect budget to new non-branded targets.</p>
+    </div>
+  </div>
+</div>
+
+<!-- DIVIDER -->
+<div class="section-divider">
+  <span>Section 07</span>
+  <h2>Social Media & Online Presence</h2>
+</div>
+
+<!-- SOCIAL -->
+<div id="social">
+  <div class="section">
+    <div class="section-label">Section 07</div>
+    <h2 class="section-title">Social Media Ecosystem</h2>
+    <p class="section-intro">Social presence affects SEO indirectly through brand search volume and backlinks. Revlon's numbers are mixed — strong on Facebook, almost invisible on Pinterest.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Follower Distribution by Platform</div>
+        <div style="margin-top:0.5rem;">
+          <div class="social-bar-row"><span class="social-bar-label">Facebook</span><div class="social-bar-bg"><div class="social-bar-fill" style="width:100%"></div></div><span class="social-bar-num">10.4M</span></div>
+          <div class="social-bar-row"><span class="social-bar-label">Instagram</span><div class="social-bar-bg"><div class="social-bar-fill" style="width:32%"></div></div><span class="social-bar-num">3.3M</span></div>
+          <div class="social-bar-row"><span class="social-bar-label">LinkedIn</span><div class="social-bar-bg"><div class="social-bar-fill" style="width:5%"></div></div><span class="social-bar-num">454K</span></div>
+          <div class="social-bar-row"><span class="social-bar-label">TikTok</span><div class="social-bar-bg"><div class="social-bar-fill" style="width:3%"></div></div><span class="social-bar-num">268K</span></div>
+          <div class="social-bar-row"><span class="social-bar-label">YouTube</span><div class="social-bar-bg"><div class="social-bar-fill" style="width:1.1%"></div></div><span class="social-bar-num">117K</span></div>
+          <div class="social-bar-row"><span class="social-bar-label">Pinterest</span><div class="social-bar-bg"><div class="social-bar-fill" style="width:0.3%"></div></div><span class="social-bar-num">~1K</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">What this means for SEO</div>
+        <ul style="list-style:none;font-size:0.88rem;color:var(--mid);">
+          <li style="padding:0.4rem 0;border-bottom:1px solid var(--border);">✔ Facebook (10.4M) and Instagram (3.3M) are strong — branded search gets a healthy signal from this</li>
+          <li style="padding:0.4rem 0;border-bottom:1px solid var(--border);">✔ LinkedIn at 454K is decent — good for professional and press coverage links</li>
+          <li style="padding:0.4rem 0;border-bottom:1px solid var(--border);">⚠ YouTube at 117K is well below L'Oréal and Maybelline — hair color tutorials are a big search category that Revlon is largely missing out on</li>
+          <li style="padding:0.4rem 0;border-bottom:1px solid var(--border);">✗ Pinterest at ~1K is essentially nothing — beauty shoppers use Pinterest to discover and save products, so this is a real missed opportunity</li>
+          <li style="padding:0.4rem 0;">✗ TikTok presence is minimal — NYX has built a strong creator-led audience here and it's driving real traffic</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIVIDER -->
+<div class="section-divider">
+  <span>Section 08</span>
+  <h2>Competitive Benchmark</h2>
+</div>
+
+<!-- COMPETITORS -->
+<div id="competitors">
+  <div class="section">
+    <div class="section-label">Section 08</div>
+    <h2 class="section-title">Competitor Benchmark</h2>
+    <p class="section-intro">We compared Revlon against L'Oréal, Maybelline, and NYX. The content gap is the most obvious finding — it's not even close.</p>
+
+    <div class="card" style="margin-bottom:2rem;">
+      <div class="card-title">Content Strategy Comparison</div>
+      <table class="comp-table">
+        <thead><tr><th>Content Type</th><th>Maybelline</th><th>L'Oréal</th><th>NYX</th><th>Revlon</th></tr></thead>
+        <tbody>
+          <tr><td>Active blog / magazine</td><td class="dot-strong">✓</td><td class="dot-strong">✓</td><td class="dot-strong">✓</td><td class="dot-weak">Minimal</td></tr>
+          <tr><td>Step-by-step tutorials</td><td class="dot-strong">✓</td><td class="dot-strong">✓</td><td class="dot-strong">✓</td><td class="dot-mod">Limited</td></tr>
+          <tr><td>Skincare education</td><td class="dot-strong">✓</td><td class="dot-strong">✓</td><td class="dot-weak">✗</td><td class="dot-weak">✗</td></tr>
+          <tr><td>Trend-linked articles</td><td class="dot-strong">✓</td><td class="dot-strong">✓</td><td class="dot-strong">✓</td><td class="dot-weak">✗</td></tr>
+          <tr><td>Hair care education</td><td class="dot-weak">✗</td><td class="dot-strong">✓</td><td class="dot-weak">✗</td><td class="dot-weak">✗</td></tr>
+          <tr><td>Creator / community content</td><td class="dot-strong">✓</td><td class="dot-strong">✓</td><td class="dot-strong">✓</td><td class="dot-weak">✗</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.75rem;color:var(--muted);margin-top:0.75rem;">✓ = present · Limited = partial · ✗ = absent</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Full Competitive Landscape</div>
+      <table>
+        <thead><tr><th>Dimension</th><th>Revlon</th><th>L'Oréal</th><th>Maybelline</th><th>NYX</th></tr></thead>
+        <tbody>
+          <tr><td>Content SEO</td><td class="dot-weak">Weakest</td><td class="dot-strong">Best-in-class</td><td class="dot-strong">Strong</td><td class="dot-mod">Moderate</td></tr>
+          <tr><td>YouTube presence</td><td class="dot-weak">117K subs</td><td class="dot-strong">Millions</td><td class="dot-strong">Millions</td><td class="dot-mod">Strong</td></tr>
+          <tr><td>Pinterest strategy</td><td class="dot-weak">~1K</td><td class="dot-strong">Active</td><td class="dot-mod">Moderate</td><td class="dot-mod">Moderate</td></tr>
+          <tr><td>TikTok / Creator</td><td class="dot-weak">Minimal</td><td class="dot-mod">Growing</td><td class="dot-mod">Active</td><td class="dot-strong">Dominant</td></tr>
+          <tr><td>Alt text coverage</td><td class="dot-weak">Gaps</td><td class="dot-strong">Full</td><td class="dot-strong">Full</td><td class="dot-strong">Full</td></tr>
+          <tr><td>Domain authority</td><td class="dot-strong">DR 72</td><td class="dot-strong">DR 85+</td><td class="dot-strong">DR 80+</td><td class="dot-mod">DR 65</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- DIVIDER -->
+<div class="section-divider">
+  <span>Section 09</span>
+  <h2>SWOT Summary</h2>
+</div>
+
+<!-- SWOT -->
+<div>
+  <div class="section">
+    <div class="section-label">Section 09</div>
+    <h2 class="section-title">SWOT Summary</h2>
+    <p class="section-intro">A quick summary of where Revlon stands — what's genuinely working, what isn't, and where the real opportunities are.</p>
+    <div class="swot-grid">
+      <div class="swot-cell swot-s">
+        <h3>Strengths</h3>
+        <ul>
+          <li>HTTPS across all pages (Let's Encrypt)</li>
+          <li>Clear site structure & URL hierarchy</li>
+          <li>Homepage schema + strong lipstick title</li>
+          <li>Brand heritage (90+ yrs) · LinkedIn 454K+</li>
+          <li>DR 72 with 130K backlinks & 91% dofollow</li>
+        </ul>
+      </div>
+      <div class="swot-cell swot-w">
+        <h3>Weaknesses</h3>
+        <ul>
+          <li>Missing meta descriptions & brand names in titles</li>
+          <li>Empty alt text on many product images</li>
+          <li>Core Web Vitals failing (CLS) on all pages</li>
+          <li>No content hub — weakest of four competitors</li>
+          <li>YouTube (117K) & Pinterest (~1K) underperforming</li>
+        </ul>
+      </div>
+      <div class="swot-cell swot-o">
+        <h3>Opportunities</h3>
+        <ul>
+          <li>"Revlon Beauty Edit" content hub for how-to keywords</li>
+          <li>Optimise metadata + add full Product/Schema coverage</li>
+          <li>Pinterest: high beauty purchase intent audience</li>
+          <li>Revive YouTube tutorials — hair color is search-heavy</li>
+          <li>Close hair-care and skincare education gap</li>
+        </ul>
+      </div>
+      <div class="swot-cell swot-t">
+        <h3>Threats</h3>
+        <ul>
+          <li>L'Oréal & Maybelline dominate content SEO</li>
+          <li>NYX winning TikTok & creator audience</li>
+          <li>All competitors have full alt-text coverage</li>
+          <li>Slow CLS speed vs Google mobile-first indexing</li>
+          <li>137 broken inbound links diluting equity</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIVIDER -->
+<div class="section-divider">
+  <span>Section 10</span>
+  <h2>Prioritised Action Plan</h2>
+</div>
+
+<!-- ACTION PLAN -->
+<div id="action">
+  <div class="section">
+    <div class="section-label">Section 10</div>
+    <h2 class="section-title">Prioritised Action Plan</h2>
+    <p class="section-intro">Nine things Revlon should do, in order of how much impact they'd have vs how hard they are to actually get done.</p>
+
+    <div class="action-grid">
+      <div class="action-col">
+        <div class="action-header quick">
+          <div>⚡ Quick Wins</div>
+          <p>1–2 weeks</p>
+        </div>
+        <div class="action-items">
+          <div class="action-item">
+            <strong>Write meta descriptions for all pages</strong>
+            No developer needed — just sit down and write them. 150 characters per page, include a call to action. Google will stop generating bad snippets.
+            <div class="impact-row"><span class="badge pass">Impact: High</span><span class="badge pass">Effort: Low</span></div>
+          </div>
+          <div class="action-item">
+            <strong>Add alt text to product images</strong>
+            Most images currently have null or empty alt attributes. Fixing this unlocks Google Image Search traffic and helps with accessibility too.
+            <div class="impact-row"><span class="badge pass">Impact: High</span><span class="badge pass">Effort: Low</span></div>
+          </div>
+          <div class="action-item">
+            <strong>Put the brand name in every title tag</strong>
+            Format: "Hair Color Products | Revlon" — simple, consistent, and it helps Google associate category pages with the brand.
+            <div class="impact-row"><span class="badge pass">Impact: High</span><span class="badge pass">Effort: Low</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-col">
+        <div class="action-header medium">
+          <div>📋 Medium Priority</div>
+          <p>1–4 weeks</p>
+        </div>
+        <div class="action-items">
+          <div class="action-item">
+            <strong>Add Product schema to product pages</strong>
+            This is what unlocks star ratings, price, and availability in Google results. Currently there's nothing. Even basic Product + AggregateRating markup would make a difference.
+            <div class="impact-row"><span class="badge pass">Impact: High</span><span class="badge warn">Effort: Med</span></div>
+          </div>
+          <div class="action-item">
+            <strong>Clean up broken links and redirect chains</strong>
+            137 broken inbound links and multiple redirect chains were found. Fix 404s with 301s and flatten A→B→C chains to a direct hop.
+            <div class="impact-row"><span class="badge warn">Impact: Med</span><span class="badge warn">Effort: Med</span></div>
+          </div>
+          <div class="action-item">
+            <strong>Submit sitemap to Search Console</strong>
+            Straightforward but often missed. Gets new and updated pages indexed faster.
+            <div class="impact-row"><span class="badge warn">Impact: Med</span><span class="badge pass">Effort: Low</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-col">
+        <div class="action-header strategic">
+          <div>🎯 Strategic</div>
+          <p>1–3 months</p>
+        </div>
+        <div class="action-items">
+          <div class="action-item">
+            <strong>Build a "Revlon Beauty Edit" content hub</strong>
+            This is the highest-upside thing Revlon could do. L'Oréal captures traffic at the research stage with tutorials and guides — Revlon doesn't have that at all. Even 12 solid articles would open up 200+ keyword opportunities.
+            <div class="impact-row"><span class="badge fail">Impact: V.High</span><span class="badge fail">Effort: High</span></div>
+          </div>
+          <div class="action-item">
+            <strong>Fix Core Web Vitals — CLS specifically</strong>
+            Reserve dimensions for images in CSS so they don't shift layout when loading. Compress product images. Defer non-critical JS. All pages are currently failing this.
+            <div class="impact-row"><span class="badge pass">Impact: High</span><span class="badge warn">Effort: Med</span></div>
+          </div>
+          <div class="action-item">
+            <strong>Build out Pinterest and YouTube seriously</strong>
+            Pinterest has barely 1K followers despite being a major platform for beauty discovery. Hair color tutorials on YouTube are a high-search category with almost no Revlon presence.
+            <div class="impact-row"><span class="badge pass">Impact: High</span><span class="badge fail">Effort: High</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIVIDER -->
+<div class="section-divider">
+  <span>Section 11</span>
+  <h2>KPI Dashboard & Success Metrics</h2>
+</div>
+
+<!-- KPIs -->
+<div id="kpis">
+  <div class="section">
+    <div class="section-label">Section 11</div>
+    <h2 class="section-title">KPI Dashboard & Success Metrics</h2>
+    <p class="section-intro">These are the numbers we'd track to know if the recommendations are actually working — with where things stand now and where they should be in 6 months.</p>
+
+    <div class="card">
+      <table class="kpi-table">
+        <thead><tr><th>KPI</th><th>Baseline (May 2026)</th><th>6-Month Target</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>Core Web Vitals (CLS)</td><td>0.11–0.17 (Failing)</td><td>&lt; 0.1 (Pass)</td><td><span class="badge fail">Critical</span></td></tr>
+          <tr><td>Meta description coverage</td><td>0 / 5 page types</td><td>100% coverage</td><td><span class="badge fail">Critical</span></td></tr>
+          <tr><td>Non-branded keyword rankings (Top 10)</td><td>~20 keywords</td><td>100+ keywords</td><td><span class="badge pass">High</span></td></tr>
+          <tr><td>Image alt-text coverage</td><td>~40% (many null)</td><td>100%</td><td><span class="badge pass">High</span></td></tr>
+          <tr><td>Product schema coverage</td><td>0%</td><td>100% on product pages</td><td><span class="badge pass">High</span></td></tr>
+          <tr><td>Content hub articles</td><td>0 (no hub)</td><td>12+ articles</td><td><span class="badge warn">Medium</span></td></tr>
+          <tr><td>YouTube subscribers</td><td>117K</td><td>200K (+71%)</td><td><span class="badge warn">Medium</span></td></tr>
+          <tr><td>Pinterest followers</td><td>~1K</td><td>50K</td><td><span class="badge warn">Medium</span></td></tr>
+          <tr><td>Broken inbound links fixed</td><td>137 broken</td><td>0</td><td><span class="badge pass">High</span></td></tr>
+          <tr><td>Google Ads — Ad Strength</td><td>Good</td><td>Excellent</td><td><span class="badge warn">Medium</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:1.5rem;margin-top:1.25rem;">
+      <div class="card-title">How we'd sequence the work over 90 days</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:0.75rem;">
+        <div style="border-radius:6px;background:var(--sage-bg);border:1px solid var(--border);padding:1rem;">
+          <div style="font-family:Arial;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--pass);margin-bottom:0.5rem;font-weight:bold;">Weeks 1–2</div>
+          <p style="font-size:0.85rem;color:var(--mid);">Write all meta descriptions, fix alt text across product images, and standardise title tags with the brand name.</p>
+        </div>
+        <div style="border-radius:6px;background:var(--sage-bg);border:1px solid var(--border);padding:1rem;">
+          <div style="font-family:Arial;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--warn);margin-bottom:0.5rem;font-weight:bold;">Weeks 3–4</div>
+          <p style="font-size:0.85rem;color:var(--mid);">Add schema markup to product pages, sort out the redirect chains, and get the sitemap into Search Console.</p>
+        </div>
+        <div style="border-radius:6px;background:var(--sage-bg);border:1px solid var(--border);padding:1rem;">
+          <div style="font-family:Arial;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--crimson);margin-bottom:0.5rem;font-weight:bold;">Months 2–3</div>
+          <p style="font-size:0.85rem;color:var(--mid);">Start the content hub, fix CLS with image compression and reserved dimensions, and map out a Pinterest/YouTube growth plan.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Appendix / Tools -->
+    <div style="margin-top:2rem;">
+      <h3 style="font-size:1rem;font-family:Arial;letter-spacing:0.08em;text-transform:uppercase;color:var(--crimson);margin-bottom:1rem;">Tools we used</h3>
+      <div class="card">
+        <table>
+          <thead><tr><th>Section</th><th>Tool / Source</th></tr></thead>
+          <tbody>
+            <tr><td>Core Web Vitals</td><td>Google PageSpeed Insights / CrUX</td></tr>
+            <tr><td>Schema markup</td><td>Google Rich Results Test</td></tr>
+            <tr><td>Heading structure</td><td>Web Developer Browser Extension</td></tr>
+            <tr><td>Backlink profile</td><td>Ahrefs Free Backlink Checker</td></tr>
+            <tr><td>Broken links</td><td>Ahrefs Site Audit</td></tr>
+            <tr><td>HTTPS / SSL</td><td>Browser Certificate Viewer (Let's Encrypt)</td></tr>
+            <tr><td>Sitemap / Robots</td><td>Direct URL inspection + site crawler</td></tr>
+            <tr><td>Competitor content</td><td>Manual audit of L'Oréal, Maybelline, NYX</td></tr>
+            <tr><td>Google Ads</td><td>Google Ads Campaign Draft (live account)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  Harini · Roshini · Venkata Sai<br />
+  MSc AI for Marketing Strategy · EPITA × EM Normandie · Paris 2026
+</footer>
+
+</body>
+</html>
